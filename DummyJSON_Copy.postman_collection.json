@@ -1,0 +1,1139 @@
+{
+  "info": {
+    "_postman_id": "3c00e092-5bd4-4270-8d0c-ce0f47f6e3b0",
+    "name": "DummyJSON Copy",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "38600264",
+    "_collection_link": "https://go.postman.co/collection/38600264-3c00e092-5bd4-4270-8d0c-ce0f47f6e3b0?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "Pagination",
+          "item": [
+            {
+              "name": "Products - Default Pagination",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Verify that the API returns 30 products when the limit parameter is not provided.\", function () {\r",
+                      "    pm.expect(pm.response.json().products.length).to.equal(30);\r",
+                      "});\r",
+                      "pm.test(\"Validate products response schema\",function(){\r",
+                      "    pm.response.to.have.jsonSchema(productListSchema);\r",
+                      "});\r",
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://dummyjson.com/products",
+                  "protocol": "https",
+                  "host": [
+                    "dummyjson",
+                    "com"
+                  ],
+                  "path": [
+                    "products"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Products - Custom Limit",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Verify that the API returns the number of products specified by the limit parameter. 11 products should be returned. \", function () {\r",
+                      "    pm.expect(pm.response.json().products.length).to.equal(11)\r",
+                      "});\r",
+                      "pm.test(\"Validate products response schema\",function(){\r",
+                      "    pm.response.to.have.jsonSchema(productListSchema);\r",
+                      "});\r",
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://dummyjson.com/products?limit=11",
+                  "protocol": "https",
+                  "host": [
+                    "dummyjson",
+                    "com"
+                  ],
+                  "path": [
+                    "products"
+                  ],
+                  "query": [
+                    {
+                      "key": "limit",
+                      "value": "11"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Products - Limit at Total",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Verify that the API returns all available products when the limit is equal to the total number of products.\", function () {\r",
+                      "    pm.expect(pm.response.json().products.length).to.equal(194)\r",
+                      "});\r",
+                      "pm.test(\"Validate products response schema.\",function(){\r",
+                      "    pm.response.to.have.jsonSchema(productListSchema);\r",
+                      "});\r",
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "\r",
+                      "\r",
+                      "\r",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://dummyjson.com/products?limit=194",
+                  "protocol": "https",
+                  "host": [
+                    "dummyjson",
+                    "com"
+                  ],
+                  "path": [
+                    "products"
+                  ],
+                  "query": [
+                    {
+                      "key": "limit",
+                      "value": "194"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Products - Limit Above Total",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "\r",
+                      "pm.test(\"Verify that the API does not return more products than are available when the limit exceeds the total number of products.\", function () {\r",
+                      "    pm.expect(pm.response.json().products.length).to.equal(pm.response.json().total)\r",
+                      "});\r",
+                      "pm.test(\"Validate products response schema\",function(){\r",
+                      "    pm.response.to.have.jsonSchema(productListSchema);\r",
+                      "});\r",
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "console.log()\r",
+                      "\r",
+                      "\r",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://dummyjson.com/products?limit=1000",
+                  "protocol": "https",
+                  "host": [
+                    "dummyjson",
+                    "com"
+                  ],
+                  "path": [
+                    "products"
+                  ],
+                  "query": [
+                    {
+                      "key": "limit",
+                      "value": "1000"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Products - Custom Skip",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Verify that the API skips the number of products specified by the skip parameter.\", function () {",
+                      "    pm.expect(pm.response.json().products.length).to.equal(30)",
+                      "});",
+                      "pm.test(\"Verify default limit\", function () {",
+                      "    const response = pm.response.json();",
+                      "    pm.expect(response.limit).to.equal(30);",
+                      "});",
+                      "pm.test(\"Verify skip value\", function () {",
+                      "    const response = pm.response.json();",
+                      "    pm.expect(response.skip).to.equal(29);",
+                      "});",
+                      "pm.test(\"Verify default limit\", function () {",
+                      "    const response = pm.response.json();",
+                      "    pm.expect(response.limit).to.equal(30);",
+                      "});",
+                      "pm.test(\"The products schema validation..\",function(){",
+                      "    pm.response.to.have.jsonSchema(productListSchema);",
+                      "});",
+                      "pm.test(\"Status code is 200\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "",
+                      "",
+                      "",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                },
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://dummyjson.com/products?skip=29",
+                  "protocol": "https",
+                  "host": [
+                    "dummyjson",
+                    "com"
+                  ],
+                  "path": [
+                    "products"
+                  ],
+                  "query": [
+                    {
+                      "key": "skip",
+                      "value": "29"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Products - Limit and Skip",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"The products schema validation..\",function(){\r",
+                      "    pm.response.to.have.jsonSchema(productListSchema);\r",
+                      "});\r",
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "pm.test(\"Response time is less than 1000ms\", function () {\r",
+                      "    pm.expect(pm.response.responseTime).to.be.below(1000);\r",
+                      "});\r",
+                      "pm.test(\"Verify that the API returns the correct number of products when limit and skip are used together.\", function () {\r",
+                      "    pm.expect(pm.response.json().products.length).to.equal(1)\r",
+                      "});\r",
+                      "pm.test(\"Verify that skip=29 starts from product ID 30\", function () {\r",
+                      "    const response = pm.response.json();\r",
+                      "    pm.expect(response.products[0].id).to.equal(30);\r",
+                      "});\r",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://dummyjson.com/products?skip=29&limit=1",
+                  "protocol": "https",
+                  "host": [
+                    "dummyjson",
+                    "com"
+                  ],
+                  "path": [
+                    "products"
+                  ],
+                  "query": [
+                    {
+                      "key": "skip",
+                      "value": "29"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Products - Large Limit",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"The products schema validation..\",function(){\r",
+                      "    pm.response.to.have.jsonSchema(productListSchema);\r",
+                      "});\r",
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "pm.test(\"Verify that the API handles a limit greater than the total number of available products correctly.\", function () {\r",
+                      "    pm.expect(pm.response.json().products.length).to.be.at.most(pm.response.json().total)\r",
+                      "});\r",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://dummyjson.com/products?limit=1000",
+                  "protocol": "https",
+                  "host": [
+                    "dummyjson",
+                    "com"
+                  ],
+                  "path": [
+                    "products"
+                  ],
+                  "query": [
+                    {
+                      "key": "limit",
+                      "value": "1000"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Products - Skip Above Total",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"The products schema validation..\",function(){\r",
+                      "    pm.response.to.have.jsonSchema(productListSchema);\r",
+                      "});\r",
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "pm.test(\"Verify that skip above total returns an empty products array.\", function () {\r",
+                      "    pm.expect(pm.response.json().products.length).to.equal(0)\r",
+                      "});\r",
+                      "\r",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                },
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "packages": {},
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://dummyjson.com/products?skip=195",
+                  "protocol": "https",
+                  "host": [
+                    "dummyjson",
+                    "com"
+                  ],
+                  "path": [
+                    "products"
+                  ],
+                  "query": [
+                    {
+                      "key": "skip",
+                      "value": "195"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Get single Product",
+          "item": [
+            {
+              "name": "Existing ID",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "pm.test(\"Return the acual product id\", function () {\r",
+                      "    pm.expect(pm.response.json().id).to.equal(88);\r",
+                      "});\r",
+                      "pm.test(\"Validate product schema\", function () {\r",
+                      "    pm.response.to.have.jsonSchema(productSchema);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://dummyjson.com/products/88",
+                  "protocol": "https",
+                  "host": [
+                    "dummyjson",
+                    "com"
+                  ],
+                  "path": [
+                    "products",
+                    "88"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Non-existing ID",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 404\", function () {\r",
+                      "    pm.response.to.have.status(404);\r",
+                      "});\r",
+                      "pm.test(\"Display suitable error message\", function () {\r",
+                      "    pm.expect(pm.response.json().message).to.equal(\"Product with id '200' not found\");\r",
+                      "});\r",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://dummyjson.com/products/200",
+                  "protocol": "https",
+                  "host": [
+                    "dummyjson",
+                    "com"
+                  ],
+                  "path": [
+                    "products",
+                    "200"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Invalid ID format",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 404\", function () {\r",
+                      "    pm.response.to.have.status(404);\r",
+                      "});\r",
+                      "pm.test(\"Display suitable error message\", function () {\r",
+                      "    pm.expect(pm.response.json().message).to.equal(\"Product with id 'abd' not found\");\r",
+                      "});\r",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://dummyjson.com/products/abd",
+                  "protocol": "https",
+                  "host": [
+                    "dummyjson",
+                    "com"
+                  ],
+                  "path": [
+                    "products",
+                    "abd"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Search products",
+          "item": [
+            {
+              "name": "Search - Exact Term",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "pm.test(\"Validate response schema\", function() {\r",
+                      "    pm.response.to.have.jsonSchema(productListSchema);\r",
+                      "});\r",
+                      "pm.test(\"Validate there is at least one product\", function() {\r",
+                      "    pm.expect(pm.response.json().products.length).to.be.above(0)\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://dummyjson.com/products/search?q=smartphone",
+                  "protocol": "https",
+                  "host": [
+                    "dummyjson",
+                    "com"
+                  ],
+                  "path": [
+                    "products",
+                    "search"
+                  ],
+                  "query": [
+                    {
+                      "key": "q",
+                      "value": "smartphone"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Search - Partial Term",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "pm.test(\"Validate response schema\", function() {\r",
+                      "    pm.response.to.have.jsonSchema(productListSchema);\r",
+                      "});\r",
+                      "pm.test(\"Validate there is at least one product\", function() {\r",
+                      "    pm.expect(pm.response.json().products.length).to.be.above(0)\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://dummyjson.com/products/search?q=pho",
+                  "protocol": "https",
+                  "host": [
+                    "dummyjson",
+                    "com"
+                  ],
+                  "path": [
+                    "products",
+                    "search"
+                  ],
+                  "query": [
+                    {
+                      "key": "q",
+                      "value": "pho"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Search - No Match",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "pm.test(\"Validate response schema\", function() {\r",
+                      "    pm.response.to.have.jsonSchema(productListSchema);\r",
+                      "});\r",
+                      "pm.test(\"Verify that no products are returned when the search query has no matches\", function() {\r",
+                      "    pm.expect(pm.response.json().products.length).to.eql(0)\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://dummyjson.com/products/search?q=gtfr444",
+                  "protocol": "https",
+                  "host": [
+                    "dummyjson",
+                    "com"
+                  ],
+                  "path": [
+                    "products",
+                    "search"
+                  ],
+                  "query": [
+                    {
+                      "key": "q",
+                      "value": "gtfr444"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Search - Case Insensitive",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "pm.test(\"Validate response schema\", function() {\r",
+                      "    pm.response.to.have.jsonSchema(productListSchema);\r",
+                      "});\r",
+                      "pm.test(\"Validate there is at least one product\", function() {\r",
+                      "    pm.expect(pm.response.json().products.length).to.be.above(0)\r",
+                      "});\r",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://dummyjson.com/products/search?q=PHONE",
+                  "protocol": "https",
+                  "host": [
+                    "dummyjson",
+                    "com"
+                  ],
+                  "path": [
+                    "products",
+                    "search"
+                  ],
+                  "query": [
+                    {
+                      "key": "q",
+                      "value": "PHONE"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Search - Empty Query",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "\r",
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "pm.test(\"Validate response schema\", function() {\r",
+                      "    pm.response.to.have.jsonSchema(productListSchema);\r",
+                      "});\r",
+                      "pm.test(\"Verify that an empty search query returns all products\", function() {\r",
+                      "    pm.expect(pm.response.json().total).to.eql(194)\r",
+                      "});\r",
+                      "console.log(pm.response.json().total)"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://dummyjson.com/products/search?q=",
+                  "protocol": "https",
+                  "host": [
+                    "dummyjson",
+                    "com"
+                  ],
+                  "path": [
+                    "products",
+                    "search"
+                  ],
+                  "query": [
+                    {
+                      "key": "q",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SortBy",
+      "item": [
+        {
+          "name": "Sort by ID - asc",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "/*pm.test(\"Check if the products are sorted by ID in ascending order\", function () {",
+                  "    pm.expect(isSortedAscending(\"id\", pm.response)).to.be.true;",
+                  "});*/",
+                  "",
+                  "pm.test(\"Verify Status Code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "/*",
+                  "SortBy",
+                  "│",
+                  "├── ",
+                  "├── Sort by price - asc",
+                  "├── Sort by price - desc",
+                  "├── Sort by rating - asc",
+                  "├── Sort by rating - desc",
+                  "├── Sort by stock - asc",
+                  "├── Sort by stock - desc",
+                  "├── Sort by discountPercentage - asc",
+                  "├── Sort by discountPercentage - desc",
+                  "├── Sort by id - asc",
+                  "├── Sort by id - desc",
+                  "├── Sort by brand - asc",
+                  "├── Sort by brand - desc",
+                  "├── Sort by category - asc",
+                  "└── Sort by category - desc",
+                  "*/"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "packages": {},
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://dummyjson.com/products?sortBy=id&order=asc",
+              "protocol": "https",
+              "host": [
+                "dummyjson",
+                "com"
+              ],
+              "path": [
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "sortBy",
+                  "value": "id"
+                },
+                {
+                  "key": "order",
+                  "value": "asc"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Sort by title - desc",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://dummyjson.com/products?sortBy=title&order=desc",
+              "protocol": "https",
+              "host": [
+                "dummyjson",
+                "com"
+              ],
+              "path": [
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "sortBy",
+                  "value": "title"
+                },
+                {
+                  "key": "order",
+                  "value": "desc"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          "const reviewsSchema = {\r",
+          "    \"description\": \"Product Reviews\",\r",
+          "    \"type\": \"array\",\r",
+          "    \"items\": {\r",
+          "        \"type\": \"object\",\r",
+          "        \"properties\": {\r",
+          "            \"rating\": { \"type\": \"integer\" },\r",
+          "            \"comment\": { \"type\": \"string\" },\r",
+          "            \"date\": { \"type\": \"string\", \"format\": \"date-time\" },\r",
+          "            \"reviewerName\": { \"type\": \"string\" },\r",
+          "            \"reviewerEmail\": { \"type\": \"string\", \"format\": \"email\" },\r",
+          "        },\r",
+          "    },\r",
+          "};\r",
+          "const dimensionsSchema = {\r",
+          "    \"description\": \"Product Dimensions\",\r",
+          "    \"type\": \"object\",\r",
+          "    \"properties\": {\r",
+          "        \"width\": { \"type\": \"number\", \"exclusiveMinimum\": 0 },\r",
+          "        \"height\": { \"type\": \"number\", \"exclusiveMinimum\": 0 },\r",
+          "        \"depth\": { \"type\": \"number\", \"exclusiveMinimum\": 0 },\r",
+          "    },\r",
+          "    \"required\": [\"width\", \"height\", \"depth\"],\r",
+          "};\r",
+          "const tagsSchema = {\r",
+          "    \"description\": \"Product Tags\",\r",
+          "    \"type\": \"array\",\r",
+          "    \"minItems\": 1,\r",
+          "    \"items\": {\r",
+          "        \"type\": \"string\"\r",
+          "    }\r",
+          "};\r",
+          "const imagesSchema = {\r",
+          "    \"description\": \"Product Images\",\r",
+          "    \"type\": \"array\",\r",
+          "    \"minItems\": 1,\r",
+          "    \"items\": {\r",
+          "        \"type\": \"string\",\r",
+          "        \"format\": \"uri\",\r",
+          "    }\r",
+          "};\r",
+          "\r",
+          "const thumbnaiSchema = {\r",
+          "    \"description\": \"Product thumbnai\",\r",
+          "    \"type\": \"string\",\r",
+          "    \"format\": \"uri\",\r",
+          "};\r",
+          "const metaSchema = {\r",
+          "    \"description\": \"\",\r",
+          "    \"type\": \"object\",\r",
+          "    \"properties\": {\r",
+          "        \"createdAt\": { \"description\": \"Product Created At\", \"type\": \"string\", \"format\": \"date-time\" },\r",
+          "        \"updatedAt\": { \"description\": \"Product Updated At\", \"type\": \"string\", \"format\": \"date-time\" },\r",
+          "        \"barcode\": { \"description\": \"Product Barcode\", \"type\": \"string\" },\r",
+          "        \"qrCode\": { \"description\": \"Product QR Code\", \"type\": \"string\", \"format\": \"uri\" },\r",
+          "    },\r",
+          "    \"required\": [\"barcode\", \"qrCode\"]\r",
+          "};\r",
+          "const minimumOrderQuantitySchema = {\r",
+          "    \"description\": \"Product Minimum Order Quantity\",\r",
+          "    \"type\": \"integer\",\r",
+          "    \"exclusiveMinimum\": 0\r",
+          "};\r",
+          "\r",
+          "const titleSchema = {\r",
+          "    \"description\": \"Product Title\",\r",
+          "    \"type\": \"string\",\r",
+          "    \"minLength\": 2,\r",
+          "    \"maxLength\": 50,\r",
+          "\r",
+          "};\r",
+          "const productDescriptionSchema = {\r",
+          "    \"description\": \"Product Description\",\r",
+          "    \"type\": \"string\",\r",
+          "    \"minLength\": 2,\r",
+          "    \"maxLength\": 250,\r",
+          "};\r",
+          "const ratingSchema = {\r",
+          "    \"description\": \"Product Rating\",\r",
+          "    \"type\": \"number\",\r",
+          "    \"maximum\": 5,\r",
+          "    \"minimum\": 0\r",
+          "};\r",
+          "const requiredProductProperties = [\r",
+          "    \"id\",\r",
+          "    \"title\",\r",
+          "    \"category\",\r",
+          "    \"stock\",\r",
+          "    \"warrantyInformation\",\r",
+          "    \"shippingInformation\",\r",
+          "    \"availabilityStatus\",\r",
+          "    \"minimumOrderQuantity\",\r",
+          "    \"returnPolicy\",\r",
+          "    \"images\",\r",
+          "    \"thumbnail\"\r",
+          "]\r",
+          "productSchema = {\r",
+          "    \"type\": \"object\",\r",
+          "    \"required\": requiredProductProperties,\r",
+          "    \"properties\": {\r",
+          "        \"id\": { \"description\": \"Product ID\", \"type\": \"integer\" },\r",
+          "        \"title\": titleSchema,\r",
+          "        \"description\": productDescriptionSchema,\r",
+          "        \"category\": { \"description\": \"Product Category\", \"type\": \"string\" },\r",
+          "        \"price\": { \"description\": \"Product Price\", \"type\": \"number\", \"exclusiveMinimum\": 0 },\r",
+          "        \"discountPercentage\": { \"description\": \"Product Discount Percentage\", \"type\": \"number\" },\r",
+          "        \"rating\": ratingSchema,\r",
+          "        \"stock\": { \"description\": \"Product Stock\", \"type\": \"integer\" },\r",
+          "        \"tags\": tagsSchema,\r",
+          "        \"brand\": { \"description\": \"Product Brand\", \"type\": \"string\" },\r",
+          "        \"sku\": { \"description\": \"Product SKU\", \"type\": \"string\" },\r",
+          "        \"weight\": { \"description\": \"Product Weight\", \"type\": \"number\", \"exclusiveMinimum\": 0 },\r",
+          "        \"dimensions\": dimensionsSchema,\r",
+          "        \"warrantyInformation\": { \"description\": \"Product Warranty Information\", \"type\": \"string\" },\r",
+          "        \"shippingInformation\": { \"description\": \"Product Shipping Information\", \"type\": \"string\" },\r",
+          "        \"availabilityStatus\": { \"description\": \"Product Availability Status\", \"type\": \"string\" },\r",
+          "        \"reviews\": reviewsSchema,\r",
+          "        \"returnPolicy\": { \"description\": \"Product Return Policy\", \"type\": \"string\" },\r",
+          "        \"minimumOrderQuantity\": minimumOrderQuantitySchema,\r",
+          "        \"meta\": metaSchema,\r",
+          "        \"images\": imagesSchema,\r",
+          "        \"thumbnail\": thumbnaiSchema,\r",
+          "    }\r",
+          "};\r",
+          "\r",
+          "productListSchema = {\r",
+          "    \"type\": \"object\",\r",
+          "    \"properties\": {\r",
+          "        \"products\": {\r",
+          "            \"type\": \"array\",\r",
+          "            \"items\": productSchema\r",
+          "        }\r",
+          "    }\r",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "productListSchema",
+      "value": ""
+    },
+    {
+      "key": "productSchema",
+      "value": ""
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "refreshToken",
+      "value": ""
+    },
+    {
+      "key": "invalidToken",
+      "value": ""
+    },
+    {
+      "key": "expiredToken",
+      "value": ""
+    },
+    {
+      "key": "accessToken",
+      "value": ""
+    }
+  ]
+}
